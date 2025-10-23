@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Strivium Landing Page
 
-## Getting Started
+Landing page oficial de lançamento da Strivium – Comunicação Médica Inteligente.
 
-First, run the development server:
+## 🚀 Tecnologias
 
+- **Next.js 16** - Framework React
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS** - Estilização
+- **shadcn/ui** - Componentes UI
+- **Stripe** - Pagamentos e assinaturas
+- **Lucide React** - Ícones
+
+## 📋 Pré-requisitos
+
+- Node.js 18+ instalado
+- Conta Stripe (para configurar pagamentos)
+
+## 🔧 Instalação
+
+1. Clone o repositório e entre na pasta:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd strivium-landing
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instale as dependências:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Configure as variáveis de ambiente:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copie o arquivo `.env.example` para `.env.local`:
+```bash
+cp .env.example .env.local
+```
 
-## Learn More
+Edite `.env.local` e adicione suas chaves do Stripe:
+```env
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PRICE_ID=price_...
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Configuração do Stripe
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Acesse [Stripe Dashboard](https://dashboard.stripe.com/)
+2. Crie um produto com assinatura mensal de R$19,99
+3. Copie o `Price ID` do produto
+4. Copie suas chaves API (Publishable Key e Secret Key)
+5. Cole as chaves no arquivo `.env.local`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏃 Executando o projeto
 
-## Deploy on Vercel
+Modo desenvolvimento:
+```bash
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Acesse: [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build para produção:
+```bash
+npm run build
+npm start
+```
+
+## 📁 Estrutura do Projeto
+
+```
+strivium-landing/
+├── app/
+│   ├── api/
+│   │   └── checkout/
+│   │       └── route.ts          # API Stripe Checkout
+│   ├── obrigado/
+│   │   └── page.tsx               # Página de confirmação
+│   ├── layout.tsx                 # Layout principal
+│   ├── page.tsx                   # Página inicial
+│   └── globals.css                # Estilos globais
+├── components/
+│   ├── ui/                        # Componentes shadcn/ui
+│   ├── Header.tsx                 # Cabeçalho fixo
+│   ├── Hero.tsx                   # Seção hero
+│   ├── Problem.tsx                # Seção de problemas
+│   ├── Solution.tsx               # Seção de solução
+│   ├── Benefits.tsx               # Seção de benefícios
+│   ├── Subscription.tsx           # Seção de assinatura
+│   └── Footer.tsx                 # Rodapé
+└── lib/
+    └── utils.ts                   # Utilitários
+```
+
+## 🎨 Identidade Visual
+
+- **Cor Primária:** #0F1C3F (Azul escuro)
+- **Cor Secundária:** #365DF0 (Azul)
+- **Cor Accent:** #EAF2FF (Azul claro)
+- **Fonte:** Inter
+
+## 📱 Seções da Landing Page
+
+1. **Header** - Menu fixo com navegação e CTA
+2. **Hero** - Título principal e botão de assinatura
+3. **Problema** - Desafios da comunicação médica
+4. **Solução** - Como o Strivium resolve
+5. **Benefícios** - Principais vantagens
+6. **Assinatura** - Plano e checkout Stripe
+7. **Footer** - Links e informações
+
+## 🔒 Segurança
+
+- Nunca commite o arquivo `.env.local`
+- Use variáveis de ambiente para chaves sensíveis
+- Em produção, use as chaves live do Stripe
+
+## 📦 Deploy
+
+### Vercel (Recomendado)
+
+1. Faça push do código para GitHub
+2. Importe o projeto na [Vercel](https://vercel.com)
+3. Configure as variáveis de ambiente
+4. Deploy automático!
+
+### Outras plataformas
+
+Configure as variáveis de ambiente e execute:
+```bash
+npm run build
+npm start
+```
+
+## 📄 Licença
+
+© 2025 Strivium Healthtech. Todos os direitos reservados.
